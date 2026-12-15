@@ -10,8 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  # Every job runs on our own runners (quark-run, quark-build): a GitHub-hosted
+  # one fails at once now that the org's Actions budget is spent.
+  no-hosted-runners:
+    runs-on: quark-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-runners.mjs
+
   build:
-    runs-on: ubuntu-latest
+    runs-on: quark-run
 
     strategy:
       matrix:
